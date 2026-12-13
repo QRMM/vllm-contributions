@@ -84,10 +84,22 @@ def fmt_num(v):
 
 
 # --------------------------------------------------------------------------- chart 1
+# Real (n_bw, max_pfx) combination for each of the 3 columns in the 70753 card table,
+# in column order (配置 1 / 2 / 3).
+CFG_LABELS_70753 = [
+    "(n_bw=1, max_pfx=0)",
+    "(n_bw=16, max_pfx=3)",
+    "(n_bw=128, max_pfx=7)",
+]
+
+
 def plot_70753():
     rows, cols = parse_table(CARDS / "70753-cpu-bad-words-suffix.md", "out_len")
     xs = sorted(rows)
     n_cfg = len(cols)
+    if len(CFG_LABELS_70753) != n_cfg:
+        raise ValueError("expected %d config labels, got %d" % (n_cfg, len(CFG_LABELS_70753)))
+    labels = CFG_LABELS_70753
 
     W, H = 980, 520
     L, R, T, B = 80, 300, 70, 70
@@ -152,11 +164,7 @@ def plot_70753():
             dash = ' stroke-dasharray="6 4"' if dashed else ""
             b.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="2.2"%s/>'
                      % (lx, y - 4, lx + 28, y - 4, colors[i], dash))
-            b.append(text(lx + 36, y, "%s · %s" % (lab, cols[i]), size=11, anchor="start"))
-    ny = ly + 22 + n_cfg * 2 * 22 + 8
-    for k, line in enumerate(["注：每个 out_len 的 3 组配置来自", "n_bw × max_pfx 组合，原记录未逐一",
-                              "标注，按原顺序列为配置 1/2/3。"]):
-        b.append(text(lx, ny + k * 16, line, size=10, anchor="start", fill="#777"))
+            b.append(text(lx + 36, y, "%s · %s" % (lab, labels[i]), size=11, anchor="start"))
 
     out = VISUALS / "70753-latency-curve.svg"
     out.write_text(svg_doc(W, H, b), encoding="utf-8")
