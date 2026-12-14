@@ -8,6 +8,7 @@
 > - 单 PR 卡片：[pr-cards/](./pr-cards/)
 > - 基准数据：[benchmarks/vllm/](./benchmarks/vllm/)　·　图表素材：[visuals/](./visuals/)（由 [scripts/plot_perf.py](./scripts/plot_perf.py) 生成：`python3 scripts/plot_perf.py`）
 > - 面试与排障速查：[interview-playbook.md](./interview-playbook.md)
+> - GPU 云实例验证手册：[runbook-gpu-testing.md](./runbook-gpu-testing.md)
 
 ## 0. 全局概览与主题聚类
 
